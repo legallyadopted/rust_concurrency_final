@@ -36,9 +36,18 @@ There was no consultation really needed as the fix was pretty simple
 I knew the underlying problem was in the locking for the jobs and would be in `run_worker()` in `solution.rs`, but I could not point out the exact line.
 ### Consultation  
 I refered to the website mentioned previously and found section 5. I realized the `while let Ok(x) = rc.lock().unwrap().rcv()`, creates a temporary lock throughout the whole loop. We just have to loop and lock inside instead of outside.
-### implementation
+### Implemtation
 - replaced `while let Ok(x) = rc.lock().unwrap().rcv()` with just a simple `loop{}`
 - copy and pasted `next = {}` from the reference website in section 5
-- tested and jobs now run at the same time 
+- tested and jobs now run at the same time
+
+### Attempt: fix: early quit time
+The problem should be an easy fix, we just need to check if all jobs are completed.
+### Consultation  
+No consultation was needed as this was a very easy fix
+### Implemtation  
+- in `should_stop()` changed return to `e && (z && d)`
+- tested and failed as two tests now don't stop.
+
 # 3. Discourse
 # 4. Reflections

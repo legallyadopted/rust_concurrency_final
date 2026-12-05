@@ -70,7 +70,7 @@ impl Solution {
     // means we are done. this way it never gets stuck at the end!!
     pub(crate) fn should_stop(c: &Counters, e: bool, z: bool) -> bool {
         let d = c.completed > 0 && c.completed == c.arrived;
-        e && (z || d)
+        e && (z && d)
     }
 
     // every worker grabs the next job and runs it. while let is shorter than a loop
