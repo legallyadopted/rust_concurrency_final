@@ -32,5 +32,13 @@ There was no consultation really needed as the fix was pretty simple
 - removed `.min()` from `budget: 100 - c.cpu_reserved` in `free_cap()` in `solution.rs`
 - tests related to budget now pass as expected
 
+### Attempt: fix: locking with jobs
+I knew the underlying problem was in the locking for the jobs and would be in `run_worker()` in `solution.rs`, but I could not point out the exact line.
+### Consultation  
+I refered to the website mentioned previously and found section 5. I realized the `while let Ok(x) = rc.lock().unwrap().rcv()`, creates a temporary lock throughout the whole loop. We just have to loop and lock inside instead of outside.
+### implementation
+- replaced `while let Ok(x) = rc.lock().unwrap().rcv()` with just a simple `loop{}`
+- copy and pasted `next = {}` from the reference website in section 5
+- tested and jobs now run at the same time 
 # 3. Discourse
 # 4. Reflections
