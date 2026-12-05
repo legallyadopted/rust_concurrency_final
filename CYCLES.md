@@ -22,5 +22,10 @@ There are 1000 jobs per run, about 70% are IO(cost of 10), about 30% are CPU(cos
 and random arrivals of jobs with a mean of 20ms.
 
 # 2. Engagement
+## We'll engage with each individual issue, starting with the most important
+### Attempt: fix: computation of budget
+The underlying problem is the fact that the budget is caluclated when a job starts and not when a job is reserved. It should be the opposite if our Jr SWE had some sense.
+### Consultation
+### Implemtation
 # 3. Discourse
 # 4. Reflections
