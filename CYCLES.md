@@ -6,11 +6,21 @@ Just from the first look I'm not too sure on what actual part of the dispatcher 
 so what piece are we working with mainly the generator, queue, etc.  
 
 **What has the Jr SWE already implemented?**  
-Looking at the `solution.rs` file and reading the `README.md` for the first time, I can already tell there are a few things different from the implementation
-Professor did of a FIFO Dispatcher compared to the one shown in `solution.rs` currently. I believe the Jr SWE hasn't implemented all pieces of the dispatcher
+Looking at the `solution.rs` file and reading the `README.md` for the first time, I can already tell there are a few things different from the implementation I've seen of a FIFO Dispatcher compared to the one shown in `solution.rs` currently. I believe the Jr SWE hasn't implemented all pieces of the dispatcher
 correctly as some of the issues they say should be handled by the pieces already done. 
 
 # 1. Comprehension
+### Context
+A client has commissioned us to write the dispatch policy for their job-processing service. They have already created a majority of the FIFO dispatcher they only need us to write
+the policy/job manager for it. I'll be using this website: https://satzhan.github.io/rustprogramming/Module8Concurrency/fifo_rust_dispatcher_lesson.html#channel, as reference of a correct implementation of a FIFO Dispatcher.
+
+### Problem  
+Our slightly idiotic Jr SWE implemented the FIFO Dispatcher wrong. The clients have complained repeatedly to him on the issues his implementation has, and he has refused their complaints(he probably got fired). Using the website as reference, the Jr SWE should've allowed jobs to cut in line if they meet the budget requirements, he did not lock the jobs properly to allow each job to run at the same time, he did the computation for budget wrong, and he does not stop the job manager properly.
+
+### Constraints  
+There are 1000 jobs per run, about 70% are IO(cost of 10), about 30% are CPU(cost of 35), a budget of 100 units, 8 workers, random durations per job with a mean of 200ms,
+and random arrivals of jobs with a mean of 20ms.
+
 # 2. Engagement
 # 3. Discourse
 # 4. Reflections
