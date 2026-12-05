@@ -25,7 +25,12 @@ and random arrivals of jobs with a mean of 20ms.
 ## We'll engage with each individual issue, starting with the most important
 ### Attempt: fix: computation of budget
 The underlying problem is the fact that the budget is caluclated when a job starts and not when a job is reserved. It should be the opposite if our Jr SWE had some sense.
-### Consultation
-### Implemtation
+### Consultation  
+There was no consultation really needed as the fix was pretty simple
+### Implemtation  
+- cut `c.cpu_reserved += t.cpu_cost;` from `on_start()` and pasted in `on_dispatch()` in `solution.rs`
+- removed `.min()` from `budget: 100 - c.cpu_reserved` in `free_cap()` in `solution.rs`
+- tests related to budget now pass as expected
+
 # 3. Discourse
 # 4. Reflections
