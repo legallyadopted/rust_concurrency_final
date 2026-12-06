@@ -71,4 +71,25 @@ The referenced website is not exactly similar as were the previous attempts, so 
 - `pop()` now returns `self.q.remove()`
 - there wasn't any real improvements to the speed
 # 3. Discourse
+<span style="color: #BF77F6;">**Elyssa Guajardo:** </span>
+
+Elyssas' fork that leads to her CYCLES.md:
+[https://github.com/legallyadopted/rust_concurrency_final/blob/main/CYCLES.md
+](https://github.com/elyssaguajardo/rust_concurrency_final/blob/main/CYCLES.md)
+<span style="color: purple;">**Feedback:**</span>
+
+Elyssas' step two is really interesting to follow. You can tell her exact thought process through the cycles which is really nice to see. The problems we fixed were the same, but we differed in little ways. She had more in mind when it comes to safety and bounds checking such as with the budget calculation. They also have me fixing an issue with peak_cpu currently as I didn't realize that now that budget is changed on_dispatch, on_start would no longer accurately track peak_cpu. I also really enjoyed the structure of her CYCLES.md and took *slight* inspiration from it for this current step.
+
+<hr style="border: 0; border-top: 2px solid #3e2244; width: 95%; margin: 20px auto;">
+
+
+<span style="color: #77b2f6;">**Armando Sanchez:**</span>
+
+Armando's fork that leads to his CYCLES.md:        
+https://github.com/mxndo-man/rust_concurrency_final/blob/main/CYCLES.md 
+
+<span style="color: blue;">**Feedback:**</span>
+
+I really liked how in depth Armando’s step 2 is. I noticed some differences and questions that are answered in his code which I didn't in mine. With skip ahead, cycle 5 should've seen clear improvement rather than the little I saw. In his pop function, if a job has waited too long then the pop returns none. I assume this means a backlog of CPU jobs won't develop towards the end of the run. He also correctly put peak_cpu in on_start like Elyssa.
+
 # 4. Reflections
