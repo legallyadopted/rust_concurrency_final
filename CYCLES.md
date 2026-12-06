@@ -49,5 +49,22 @@ No consultation was needed as this was a very easy fix
 - in `should_stop()` changed return to `e && (z && d)`
 - tested and failed as two tests now don't stop.
 
+
+### Attempt: fix: early quit time pt 2.
+The problem was not as easy of a fix as I thought.
+### Consultation  
+Copy and pasted the snippet of `should_stop()` into Claude and realized how dumb I was as if producer is done and queue is empty than there should be no more jobs remaining. Wich means `d` is just an unnecessary variable. 
+### Implemtation  
+- in `should_stop()` removed `d` and changed return do `e && z`
+- tests now all pass succesfully
+
+### Attempt: feat: allow skip ahead  
+This is not a problem, but a feature for better run time that is referenced in the website. To add this feature all that needs to be done is change the checking in `Policy()` in `solution.rs` specifically for `pop()`.
+### Consultation
+The referenced website is not exactly similar as were the previous attempts, so I consulted with AI on specifically how to iterate through `q` and then return a matching job.
+### Implemtation
+- in `pop()` replaced both if statements with  `let i = self.q.iter().position(|job| f.fits(job))?;` to return the position of the job that fits
+- `pop()` now returns `self.q.remove()`
+- there wasn't any real improvements to the speed
 # 3. Discourse
 # 4. Reflections
