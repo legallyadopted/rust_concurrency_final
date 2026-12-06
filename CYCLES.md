@@ -70,6 +70,17 @@ The referenced website is not exactly similar as were the previous attempts, so 
 - in `pop()` replaced both if statements with  `let i = self.q.iter().position(|job| f.fits(job))?;` to return the position of the job that fits
 - `pop()` now returns `self.q.remove()`
 - there wasn't any real improvements to the speed
+
+## Cycle 6
+### Attempt: fix: peak cpu
+After moving the budget to `on_dispatch()` in Cycle 1, I left the `peak_cpu` check behind in `on_start()`. Since `cpu_reserved` now goes up when a job is dispatched, the peak should be recorded right there and not later when the job starts.
+### Consultation
+While reading through my peers' code for Discourse, I noticed they update `peak_cpu` in `on_dispatch()`. If a job finishes between a dispatch and a start, my version could miss the actual peak and report a lower number than what really happened.
+### Implemtation
+- cut the `peak_cpu` check from `on_start()` and pasted it in `on_dispatch()`
+- `on_start()` now only does `c.started += 1;`
+- tested and all tests still pass
+  
 # 3. Discourse
 <span style="color: #BF77F6;">**Elyssa Guajardo:** </span>
 
