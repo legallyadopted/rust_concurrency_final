@@ -23,6 +23,7 @@ and random arrivals of jobs with a mean of 20ms.
 
 # 2. Engagement
 ## We'll engage with each individual issue, starting with the most important
+## Cycle 1
 ### Attempt: fix: computation of budget
 The underlying problem is the fact that the budget is caluclated when a job starts and not when a job is reserved. It should be the opposite if our Jr SWE had some sense.
 ### Consultation  
@@ -32,6 +33,7 @@ There was no consultation really needed as the fix was pretty simple
 - removed `.min()` from `budget: 100 - c.cpu_reserved` in `free_cap()` in `solution.rs`
 - tests related to budget now pass as expected
 
+## Cycle 2
 ### Attempt: fix: locking with jobs
 I knew the underlying problem was in the locking for the jobs and would be in `run_worker()` in `solution.rs`, but I could not point out the exact line.
 ### Consultation  
@@ -41,6 +43,7 @@ I refered to the website mentioned previously and found section 5. I realized th
 - copy and pasted `next = {}` from the reference website in section 5
 - tested and jobs now run at the same time
 
+## Cycle 3
 ### Attempt: fix: early quit time
 The problem should be an easy fix, we just need to check if all jobs are completed.
 ### Consultation  
@@ -49,7 +52,7 @@ No consultation was needed as this was a very easy fix
 - in `should_stop()` changed return to `e && (z && d)`
 - tested and failed as two tests now don't stop.
 
-
+## Cycle 4
 ### Attempt: fix: early quit time pt 2.
 The problem was not as easy of a fix as I thought.
 ### Consultation  
@@ -58,6 +61,7 @@ Copy and pasted the snippet of `should_stop()` into Claude and realized how dumb
 - in `should_stop()` removed `d` and changed return do `e && z`
 - tests now all pass succesfully
 
+## Cycle 5
 ### Attempt: feat: allow skip ahead  
 This is not a problem, but a feature for better run time that is referenced in the website. To add this feature all that needs to be done is change the checking in `Policy()` in `solution.rs` specifically for `pop()`.
 ### Consultation
